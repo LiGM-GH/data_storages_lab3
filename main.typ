@@ -1,0 +1,74 @@
+#import "@preview/modern-g7-32:0.2.0": abstract, appendixes, gost
+
+#show: gost.with(
+  ministry: [
+    МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ\
+    РОССИЙСКОЙ ФЕДЕРАЦИИ
+  ],
+  organization: (
+    full: [
+      Федеральное государственное автономное \
+      образовательное учреждение высшего образования \
+      "МОСКОВСКИЙ ПОЛИТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ"
+    ],
+    short: "Московский политех",
+  ),
+  udk: none,
+  research-number: none,
+  report-number: none,
+  approved-by: (
+    name: none,
+    position: "Должность, сокращ. наимен. орг",
+  ),
+  agreed-by: (
+    name: none,
+    position: "Должность, сокращ. наимен. орг",
+  ),
+  about: [о практическом задании #{sym.numero}2],
+  bare-subject: true,
+  subject: ["Реализация структуры Data Vault"],
+  manager: (
+    name: "В.С. Ноздрин",
+    title: "Преподаватель,",
+    position: "доцент кафедры",
+  ),
+  city: "Москва",
+  performers: (
+    (name: "Г.М. Липкин", title: "Студент,", position: "магистрант"),
+  ),
+)
+#set raw(block: true)
+
+#show raw.where(block: true): it => {
+  set align(left)
+  set par(first-line-indent: 0pt)
+  set text(size: 0.7em)
+  it
+}
+
+#outline()
+
+= Введение
+
+В данной работе целью является реализация и изучение структуры Data Vault.
+
+#let chapter_number = context {
+  let chapter_num = query(heading.where(numbering: "1.1", level: 1)).len()
+  let rem = calc.rem-euclid(chapter_num, 10)
+
+  [#chapter_num]
+}
+
+#let chapters_word = context {
+  let chapter_num = query(heading.where(numbering: "1.1", level: 1)).len()
+  let rem = calc.rem-euclid(chapter_num, 10)
+
+  if rem == 1 { "часть" } else if rem == 0 or rem > 4 { "частей" } else {
+    "части"
+  }
+}
+
+Работа содержит #chapter_number #chapters_word.
+
+= Ход работы
+
