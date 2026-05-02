@@ -4,6 +4,7 @@ main_typ := "main.typ"
 main_pdf := "main.pdf"
 dbname := "m_sem2_ds"
 std_sql := "standard.sql"
+std_down := "standard.down.sql"
 vault_sql := "vault.sql"
 
 default:
@@ -13,7 +14,10 @@ watch:
     typst watch {{ main_typ }} {{ main_pdf }}
 
 sql:
-    psql -d {{ dbname }} --file {{ std_sql }}
+    psql --dbname={{ dbname }} --file {{ std_sql }}
+
+sql-down:
+    psql --dbname={{ dbname }} --file {{ std_down }}
 
 vault:
-    psql -d {{ dbname }} --file {{ vault_sql }}
+    psql --dbname={{ dbname }} --file {{ vault_sql }}

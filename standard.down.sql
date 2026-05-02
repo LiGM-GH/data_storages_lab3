@@ -3,6 +3,6 @@ DROP TABLE product;
 DROP TABLE the_order;
 DROP TABLE client;
 DROP FUNCTION category_list;
-DROP TABLE category;
 DROP TABLE products;
+DROP TABLE category;
 
