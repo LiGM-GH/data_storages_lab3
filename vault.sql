@@ -1,0 +1,38 @@
+CREATE TABLE HUB_category (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  ancestor INTEGER REFERENCES HUB_category
+);
+
+CREATE TABLE HUB_client (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE HUB_employee (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  email VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE HUB_bucket (
+  id INTEGER PRIMARY KEY,
+  HUB_employee INTEGER NOT NULL REFERENCES HUB_employee,
+  HUB_client INTEGER NOT NULL REFERENCES HUB_client
+);
+
+CREATE TABLE HUB_product (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  description TEXT,
+  amount INTEGER NOT NULL,
+  price INTEGER NOT NULL,
+  HUB_category INTEGER REFERENCES HUB_category
+);
+
+CREATE TABLE LINK_ordered_product (
+  HUB_bucket INTEGER NOT NULL REFERENCES HUB_bucket,
+  HUB_product INTEGER NOT NULL REFERENCES HUB_product,
+  amount INTEGER NOT NULL,
+  PRIMARY KEY (HUB_bucket, HUB_product)
+);

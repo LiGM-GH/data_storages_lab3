@@ -92,4 +92,3 @@
 #figure(image("vault.png"), caption: [Даталогическая модель]) <img-vault>
 
 #figure(raw(read("./vault.sql"), lang: "sql"), caption: [Создание базы данных согласно подходу Data Vault]) <lst-vault>
-
