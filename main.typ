@@ -46,6 +46,11 @@
   it
 }
 
+#show figure.where(kind: raw): it => {
+  set figure.caption(position: top)
+  it
+}
+
 #outline()
 
 = Введение
@@ -74,3 +79,10 @@
 
 = Ход работы
 
+Вначале была создана даталогическая модель, как показано на рисунке @img-datalog-model.
+
+#figure(image("diagram.png"), caption: [Даталогическая модель]) <img-datalog-model>
+
+Далее структура базы данных была реализована в PostgreSQL, как показано на листинге @lst-postgres.
+
+#figure(raw(read("./standard.sql"), lang: "sql"), caption: [Создание базы данных Postgres]) <lst-postgres>
