@@ -4,14 +4,6 @@ CREATE TABLE category (
   ancestor INTEGER REFERENCES category
 );
 
-CREATE TABLE products (
-  id INTEGER PRIMARY KEY,
-  name VARCHAR(100),
-  description TEXT,
-  amount INTEGER NOT NULL,
-  category INTEGER REFERENCES category
-);
-
 CREATE FUNCTION category_list (named_as VARCHAR(80)) RETURNS TABLE(id INTEGER, name VARCHAR(80), ancestor INTEGER) as $$
 WITH RECURSIVE recursive_category AS (
   SELECT * FROM category WHERE name ILIKE $1
@@ -27,22 +19,30 @@ CREATE TABLE client (
   name VARCHAR(80) NOT NULL
 );
 
-CREATE TABLE the_order (
+CREATE TABLE employee (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  email VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE bucket (
   id INTEGER PRIMARY KEY,
+  employee INTEGER NOT NULL REFERENCES employee,
   client INTEGER NOT NULL REFERENCES client
 );
 
 CREATE TABLE product (
   id SERIAL PRIMARY KEY,
   name VARCHAR(80) NOT NULL,
+  description TEXT,
   amount INTEGER NOT NULL,
   price INTEGER NOT NULL,
   category INTEGER REFERENCES category
 );
 
-CREATE TABLE m2m_resolver_order_product (
-  the_order INTEGER NOT NULL REFERENCES the_order,
-  product INTEGER NOT NULL REFERENCES category,
+CREATE TABLE ordered_product (
+  bucket INTEGER NOT NULL REFERENCES bucket,
+  product INTEGER NOT NULL REFERENCES product,
   amount INTEGER NOT NULL,
-  PRIMARY KEY (the_order, product)
+  PRIMARY KEY (bucket, product)
 );
