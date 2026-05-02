@@ -51,6 +51,8 @@
 = Введение
 
 В данной работе целью является реализация и изучение структуры Data Vault.
+Задачей является создание системы Data Vault.
+Система должна описывать процесс работы торгового отдела.
 
 #let chapter_number = context {
   let chapter_num = query(heading.where(numbering: "1.1", level: 1)).len()
