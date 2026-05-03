@@ -90,5 +90,4 @@
 Далее структура базы данных была запланирована в виде даталогической модели, как показывает рисунок @img-vault, и реализована согласно подходу Data Vault, как показано на листинге @lst-vault.
 
 #figure(image("vault.png"), caption: [Даталогическая модель]) <img-vault>
-
 #figure(raw(read("./vault.sql"), lang: "sql"), caption: [Создание базы данных согласно подходу Data Vault]) <lst-vault>
